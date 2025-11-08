@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Bem-estar & Fitness</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/icons/favicon.ico">
+</head>
+<body>
+    <header>
+        <h1>Portal Saúde & Fitness</h1>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/login">Login</a>
+            <a href="/profile">Perfil</a>
+            <a href="/about">Sobre</a>
+        </nav>
+    </header>
+    <main>
+        <div class="banner">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQrV4hIsRO_1Le88wpLpjX4lQWimQ4A7irPg&s" alt="Representação de IMC">
+           
+        </div>
+        <h2>Bem-vindo ao seu espaço de bem-estar</h2>
+        <p>Calcule seu Índice de Massa Corporal.</p>
+
+        <div class="calculator">
+    <h2>Calculadora de IMC</h2>
+    <form id="calc-form">
+        <input type="number" id="peso" placeholder="Peso (kg)" step="any" required>
+        <input type="number" id="altura" placeholder="Altura (m)" step="any" required>
+        <button type="submit">Calcular IMC</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("calc-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let peso = document.getElementById("peso").value;
+    let altura = document.getElementById("altura").value;
+
+    window.location.href = `/imc/${peso}/${altura}`;
+});
+</script>
+
+    </main>
+    <footer>
+        &copy; 2024 Saúde & Fitness
+    </footer>
+    <script src="../static/js/index.js"></script>
+</body>
+</html>
